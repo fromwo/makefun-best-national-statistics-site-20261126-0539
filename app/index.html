@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valdoria in Numbers — National Statistics Office of Valdoria</title>
+<meta name="description" content="Official statistics of the Republic of Valdoria: population, economy, employment, education and health. Fictional demonstration data.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#/">
+      <span class="brand-mark" aria-hidden="true">V</span>
+      <span class="brand-text">
+        <strong>Valdoria in Numbers</strong>
+        <small>National Statistics Office of Valdoria</small>
+      </span>
+    </a>
+    <button id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
+    <nav id="main-nav" class="main-nav" aria-label="Sections">
+      <a href="#/" data-nav="overview">Overview</a>
+      <a href="#/population" data-nav="population">Population</a>
+      <a href="#/economy" data-nav="economy">Economy</a>
+      <a href="#/employment" data-nav="employment">Employment</a>
+      <a href="#/education" data-nav="education">Education</a>
+      <a href="#/health" data-nav="health">Health</a>
+      <a href="#/about" data-nav="about">About the data</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- ======================= OVERVIEW ======================= -->
+  <section class="page" data-route="overview" id="page-overview">
+    <div class="hero">
+      <p class="eyebrow">Republic of Valdoria &middot; Capital Aldermere</p>
+      <h1>Valdoria in Numbers</h1>
+      <p class="lede">The country's key statistics in one place — how many of us there are,
+        how the economy is doing, how we work, learn and stay healthy. Every figure
+        on this site can be explored by year, region and indicator.</p>
+      <div class="year-picker" role="group" aria-label="Choose a year">
+        <span class="year-picker-label">Year:</span>
+        <span id="year-buttons" class="year-buttons"></span>
+      </div>
+    </div>
+
+    <div class="kpi-grid" id="kpi-grid" aria-live="polite"></div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 id="overview-chart-title">Population, 2015–2025</h2>
+        <div class="indicator-switch" id="indicator-switch" role="group" aria-label="Choose an indicator">
+          <button data-indicator="population" class="active">Population</button>
+          <button data-indicator="gdp">GDP</button>
+          <button data-indicator="unemployment">Unemployment</button>
+          <button data-indicator="lifeExpectancy">Life expectancy</button>
+        </div>
+      </div>
+      <div class="chart" id="overview-chart" role="img" aria-label="Line chart of the selected indicator, 2015 to 2025"></div>
+      <p class="chart-note" id="overview-chart-note"></p>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <h2>At a glance — <span class="js-year">2025</span></h2>
+        <ul class="fact-list" id="fact-list"></ul>
+      </div>
+      <div class="card">
+        <h2>Latest releases</h2>
+        <ul class="release-list">
+          <li><strong>Labour Force Survey, Q3 2025</strong><span>Unemployment 4.9%, down from 5.2% a year earlier.</span></li>
+          <li><strong>National Accounts, 2025</strong><span>GDP grew 4.6% to $342 billion; GDP per capita $40,380.</span></li>
+          <li><strong>Population Estimates, 2025</strong><span>Population 8.47 million; median age 42.6 years.</span></li>
+          <li><strong>Health in Valdoria, 2025</strong><span>Life expectancy 79.8 years; infant mortality 3.1 per 1,000 births.</span></li>
+          <li><strong>Education at a Glance, 2025</strong><span>Tertiary enrolment 61.5%; literacy 99.1%.</span></li>
+        </ul>
+        <p class="muted">Release dates are illustrative; see <a href="#/about">About the data</a>.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Explore by topic</h2>
+      <div class="topic-grid">
+        <a class="topic" href="#/population"><strong>Population</strong><span>8.47 million people, age structure and the eight regions.</span></a>
+        <a class="topic" href="#/economy"><strong>Economy</strong><span>GDP, trade and which sectors drive the economy.</span></a>
+        <a class="topic" href="#/employment"><strong>Employment</strong><span>Jobs, unemployment and who works where.</span></a>
+        <a class="topic" href="#/education"><strong>Education</strong><span>Enrolment, literacy and graduates by field.</span></a>
+        <a class="topic" href="#/health"><strong>Health</strong><span>Life expectancy, hospitals and health spending.</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= POPULATION ======================= -->
+  <section class="page" data-route="population" id="page-population" hidden>
+    <h1>Population</h1>
+    <p class="lede">Valdoria had <strong>8.47 million</strong> residents at the end of 2025, up 0.7% on the year.
+      The population is ageing slowly: the median age reached 42.6 years.</p>
+    <div class="two-col">
+      <div class="card">
+        <h2>Population, 2015–2025</h2>
+        <div class="chart" id="population-chart" role="img" aria-label="Line chart of total population, 2015 to 2025"></div>
+        <p class="chart-note">Millions of people, end of year. Growth has slowed from 1.0% a year in 2018 to 0.7% in 2025.</p>
+      </div>
+      <div class="card">
+        <h2>Age structure, 2025</h2>
+        <div class="chart" id="age-chart" role="img" aria-label="Bar chart of population by age group, 2025"></div>
+        <p class="chart-note">People aged 65 and over are 19.3% of the population; children under 15 are 15.2%.</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <h2>Regions</h2>
+        <label class="filter-label">Filter regions
+          <input type="search" id="region-filter" placeholder="Type a region name…" aria-label="Filter regions by name">
+        </label>
+      </div>
+      <p class="muted">Click a column heading to sort. Aldermere, the capital region, holds 25.7% of the population.</p>
+      <div class="table-scroll">
+        <table class="data-table" id="regions-table">
+          <thead>
+            <tr>
+              <th><button data-sort="name">Region</button></th>
+              <th><button data-sort="population">Population</button></th>
+              <th><button data-sort="share">Share</button></th>
+              <th><button data-sort="density">Density /km²</button></th>
+              <th><button data-sort="gdpPerCapita">GDP per capita</button></th>
+              <th><button data-sort="growth">Growth %</button></th>
+            </tr>
+          </thead>
+          <tbody id="regions-body"></tbody>
+        </table>
+      </div>
+      <p class="muted" id="regions-count"></p>
+    </div>
+  </section>
+
+  <!-- ======================= ECONOMY ======================= -->
+  <section class="page" data-route="economy" id="page-economy" hidden>
+    <h1>Economy</h1>
+    <p class="lede">GDP reached <strong>$342 billion</strong> in 2025, up 4.6% in real terms.
+      Services produce more than two thirds of output; exports of $156 billion exceeded imports of $142 billion.</p>
+    <div class="kpi-grid small" id="economy-kpis"></div>
+    <div class="two-col">
+      <div class="card">
+        <h2>GDP, 2015–2025</h2>
+        <div class="chart" id="gdp-chart" role="img" aria-label="Line chart of GDP in US dollars, 2015 to 2025"></div>
+        <p class="chart-note">Nominal GDP in US dollars, billions. The 2020 dip (−3.4%) was followed by four years of growth above 4%.</p>
+      </div>
+      <div class="card">
+        <h2>What the economy makes, 2025</h2>
+        <div class="chart" id="sector-chart" role="img" aria-label="Donut chart of GDP by sector, 2025"></div>
+        <p class="chart-note">Share of gross value added. Services 68.4%, industry 19.8%, construction and energy 4.3% each, agriculture 3.2%.</p>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Trade</h2>
+      <div class="chart" id="trade-chart" role="img" aria-label="Grouped bar chart of exports and imports, 2015 to 2025"></div>
+      <p class="chart-note">Exports and imports of goods and services, USD billions. Valdoria has run a trade surplus every year since 2015.</p>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Year</th><th>Exports ($bn)</th><th>Imports ($bn)</th><th>Balance ($bn)</th><th>Inflation (%)</th></tr></thead>
+          <tbody id="trade-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= EMPLOYMENT ======================= -->
+  <section class="page" data-route="employment" id="page-employment" hidden>
+    <h1>Employment</h1>
+    <p class="lede">Unemployment fell to <strong>4.9%</strong> in 2025, the lowest in the series.
+      Of 4.55 million people in the labour force, 4.33 million were in work.</p>
+    <div class="two-col">
+      <div class="card">
+        <h2>Unemployment rate, 2015–2025</h2>
+        <div class="chart" id="unemployment-chart" role="img" aria-label="Line chart of the unemployment rate, 2015 to 2025"></div>
+        <p class="chart-note">Percent of the labour force. The 2020 spike to 7.8% reversed within two years.</p>
+      </div>
+      <div class="card">
+        <h2>Who works where, 2025</h2>
+        <div class="chart" id="employment-chart" role="img" aria-label="Bar chart of employment by sector, 2025"></div>
+        <p class="chart-note">Thousands of people employed. Services employ 2.91 million — 67% of all jobs.</p>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Labour market — <span class="js-year">2025</span></h2>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Indicator</th><th>2019</th><th>2021</th><th>2023</th><th>2025</th></tr></thead>
+          <tbody>
+            <tr><td>Labour force (millions)</td><td>4.18</td><td>4.29</td><td>4.44</td><td>4.55</td></tr>
+            <tr><td>Employment (millions)</td><td>3.92</td><td>3.99</td><td>4.19</td><td>4.33</td></tr>
+            <tr><td>Unemployment rate (%)</td><td>6.1</td><td>6.9</td><td>5.7</td><td>4.9</td></tr>
+            <tr><td>Youth unemployment, 15–24 (%)</td><td>12.4</td><td>14.1</td><td>11.3</td><td>9.8</td></tr>
+            <tr><td>Employment rate, 15–64 (%)</td><td>71.8</td><td>70.9</td><td>73.6</td><td>75.4</td></tr>
+            <tr><td>Part-time share of jobs (%)</td><td>18.2</td><td>19.0</td><td>18.6</td><td>18.1</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted">Youth unemployment has fallen below 10% for the first time; the employment rate for ages 15–64 is at a record 75.4%.</p>
+    </div>
+  </section>
+
+  <!-- ======================= EDUCATION ======================= -->
+  <section class="page" data-route="education" id="page-education" hidden>
+    <h1>Education</h1>
+    <p class="lede">Nearly every child is in school — primary enrolment is 99.2% — and
+      <strong>61.5%</strong> of young adults now enter tertiary education. Valdoria spends 5.5% of GDP on education.</p>
+    <div class="two-col">
+      <div class="card">
+        <h2>Enrolment by level, 2025</h2>
+        <div class="chart" id="education-chart" role="img" aria-label="Bar chart of enrolment rates by education level, 2025"></div>
+        <p class="chart-note">Net enrolment, percent of the age group. Tertiary enrolment has risen from 48.9% in 2015 to 61.5% in 2025.</p>
+      </div>
+      <div class="card">
+        <h2>Graduates by field, 2025</h2>
+        <div class="chart" id="graduates-chart" role="img" aria-label="Bar chart of graduates by field of study, 2025"></div>
+        <p class="chart-note">First-degree graduates. Business &amp; law is the largest field, followed by engineering.</p>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Education in figures</h2>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Indicator</th><th>2015</th><th>2020</th><th>2025</th></tr></thead>
+          <tbody>
+            <tr><td>Adult literacy (%)</td><td>98.4</td><td>98.9</td><td>99.1</td></tr>
+            <tr><td>Primary enrolment (%)</td><td>98.7</td><td>99.0</td><td>99.2</td></tr>
+            <tr><td>Secondary enrolment (%)</td><td>93.1</td><td>95.4</td><td>96.8</td></tr>
+            <tr><td>Tertiary enrolment (%)</td><td>48.9</td><td>55.2</td><td>61.5</td></tr>
+            <tr><td>Pupils per teacher, primary</td><td>16.8</td><td>15.1</td><td>14.2</td></tr>
+            <tr><td>Education spending (% of GDP)</td><td>4.6</td><td>5.2</td><td>5.5</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= HEALTH ======================= -->
+  <section class="page" data-route="health" id="page-health" hidden>
+    <h1>Health</h1>
+    <p class="lede">Life expectancy reached <strong>79.8 years</strong> in 2025. Infant mortality fell to
+      3.1 per 1,000 live births, and health spending is 9.6% of GDP.</p>
+    <div class="two-col">
+      <div class="card">
+        <h2>Life expectancy, 2015–2025</h2>
+        <div class="chart" id="health-chart" role="img" aria-label="Line chart of life expectancy at birth, 2015 to 2025"></div>
+        <p class="chart-note">Years at birth. The 2020 dip to 78.6 years was fully recovered by 2022.</p>
+      </div>
+      <div class="card">
+        <h2>Health system, 2025</h2>
+        <ul class="fact-list" id="health-facts"></ul>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Health in figures</h2>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Indicator</th><th>2015</th><th>2020</th><th>2025</th></tr></thead>
+          <tbody>
+            <tr><td>Life expectancy at birth (years)</td><td>78.1</td><td>78.6</td><td>79.8</td></tr>
+            <tr><td>Infant mortality (per 1,000 live births)</td><td>4.4</td><td>3.8</td><td>3.1</td></tr>
+            <tr><td>Health spending (% of GDP)</td><td>8.4</td><td>9.8</td><td>9.6</td></tr>
+            <tr><td>Hospital beds (per 1,000 people)</td><td>6.4</td><td>6.1</td><td>5.8</td></tr>
+            <tr><td>Doctors (per 1,000 people)</td><td>3.4</td><td>3.7</td><td>3.9</td></tr>
+            <tr><td>Adults who smoke (%)</td><td>21.9</td><td>18.4</td><td>16.2</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= ABOUT ======================= -->
+  <section class="page" data-route="about" id="page-about" hidden>
+    <h1>About the data</h1>
+    <p class="lede">How to read this site — and what it is not.</p>
+    <div class="card">
+      <h2>Demonstration data</h2>
+      <p>All figures on this site are <strong>fictional demonstration data</strong>, invented for
+        illustration at plausible magnitudes for a mid-sized country. Valdoria is not a real
+        country, the National Statistics Office of Valdoria does not exist, and no figure here
+        describes any real place. Do not cite these numbers as real statistics.</p>
+      <h2>How the site works</h2>
+      <ul class="fact-list">
+        <li><strong>Years 2015–2025.</strong> Charts show the full series; the year buttons on the overview pick the year for the headline cards.</li>
+        <li><strong>Every chart is drawn in code.</strong> No chart images are loaded — each chart is SVG generated in your browser from the data file.</li>
+        <li><strong>No network requests.</strong> The site is a handful of static files; it works offline, on desktop and on a phone.</li>
+        <li><strong>Regions table.</strong> Click any column heading to sort; type in the filter box to narrow the list.</li>
+      </ul>
+      <h2>Methods (illustrative)</h2>
+      <p>Population is end-of-year resident population. GDP is nominal, in US dollars.
+        Unemployment follows the standard labour-force definition (without work, available
+        to start within two weeks, actively seeking work). Life expectancy is period life
+        expectancy at birth. Enrolment rates are net rates for the official age group.</p>
+      <p class="muted">Built as a static site: index.html, styles.css, app.js and data.js under app/,
+        generated and checked by main.ts. See the repository README for how to run it.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>National Statistics Office of Valdoria (NSOV)</strong> — Valdoria in Numbers</p>
+    <p>Demonstration data: all figures are fictional and invented for illustration; they do not
+      describe any real country. No data leaves your device — this site makes no network requests.</p>
+    <p><a href="#/about">About the data</a> &middot; <a href="#/">Back to overview</a></p>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
